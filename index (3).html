@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUPRO — Ta'lim markazi</title>
+<style>
+:root{--green:#137a4b;--dark:#103b2c;--mint:#eaf6ef;--ink:#18352a;--muted:#64766d;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fbfdfb;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{background:rgba(255,255,255,.94);border-bottom:1px solid #e6eee8;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--dark)}
+.logo span{color:#22a568}
+nav{display:flex;gap:28px;color:#42584d;font-weight:600;font-size:14px}
+nav a:hover{color:var(--green)}
+.nav-btn,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;padding:12px 20px;border-radius:10px;font-weight:700;transition:.2s}
+.nav-btn:hover,.btn:hover{background:#0d6039;transform:translateY(-2px)}
+.hero{padding:76px 0 68px;background:radial-gradient(circle at 85% 15%,#d5f0df 0,transparent 28%),linear-gradient(120deg,#f1faf4,#fff 65%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+.eyebrow{display:inline-block;background:#dff3e6;color:#137a4b;padding:7px 13px;border-radius:30px;font-weight:800;font-size:12px;letter-spacing:.6px;margin-bottom:20px}
+h1{font-size:clamp(39px,5.5vw,65px);line-height:1.08;letter-spacing:-2px;color:var(--dark);max-width:650px}
+h1 span{color:#1c9a5e}
+.hero p{font-size:17px;color:var(--muted);max-width:550px;margin:22px 0 28px}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.text-link{font-weight:700;color:var(--dark)}
+.hero-art{min-height:350px;border-radius:28px;background:linear-gradient(145deg,#0e4b35,#188456);padding:25px;position:relative;overflow:hidden;box-shadow:0 22px 55px #0c593326}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff26;border-radius:50%}
+.hero-art:before{width:320px;height:320px;right:-100px;top:-110px}
+.hero-art:after{width:230px;height:230px;left:-90px;bottom:-120px}
+.art-top{display:flex;justify-content:space-between;color:#d8f5e4;font-size:13px;position:relative;z-index:1}
+.book{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-7deg);width:190px;height:230px;border-radius:12px;background:#fff;box-shadow:15px 18px 0 #b8e8c8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dark);text-align:center;padding:18px}
+.book strong{font-size:25px;line-height:1.1}
+.book small{margin-top:12px;color:#658073}
+.art-pill{position:absolute;bottom:24px;right:22px;background:#fff;color:var(--dark);padding:12px 16px;border-radius:12px;font-weight:800;box-shadow:0 8px 20px #002b1b33}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:45px;max-width:570px}
+.stat{border-left:3px solid #55bd83;padding-left:13px}
+.stat b{display:block;color:var(--dark);font-size:23px}
+.stat span{font-size:12px;color:var(--muted)}
+section{padding:76px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 36px}
+.kicker{font-size:12px;color:var(--green);font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(29px,4vw,40px);line-height:1.2;color:var(--dark);margin:9px 0 12px;letter-spacing:-1px}
+.section-head p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-panel{background:var(--mint);border-radius:22px;padding:32px}
+.about-panel .symbol{font-size:42px}
+.about-panel h3{font-size:23px;color:var(--dark);margin:12px 0}
+.about-copy p{color:var(--muted);margin:12px 0 20px}
+.checks{display:grid;gap:12px;margin-top:20px}
+.checks div:before{content:"✓";display:inline-grid;place-items:center;background:#dff3e6;color:var(--green);width:24px;height:24px;border-radius:50%;font-weight:900;margin-right:10px}
+.courses{background:#f3f8f4}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.course{background:white;border:1px solid #e5eee8;border-radius:18px;padding:24px;box-shadow:0 8px 25px #173e2a08;transition:.2s}
+.course:hover{transform:translateY(-5px);box-shadow:0 16px 35px #173e2a12}
+.course-icon{width:54px;height:54px;border-radius:15px;background:#e6f5eb;display:grid;place-items:center;font-size:27px;margin-bottom:18px}
+.course h3{font-size:20px;color:var(--dark);margin-bottom:8px}
+.course p{font-size:14px;color:var(--muted);min-height:48px}
+.course a{display:inline-block;color:var(--green);font-weight:800;font-size:14px;margin-top:17px}
+.cta{background:linear-gradient(120deg,#103b2c,#16784a);color:white;border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta h2{color:white;margin:0 0 8px}
+.cta p{color:#d2e9db}
+.cta .btn{background:white;color:var(--dark);white-space:nowrap}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}
+.contact-info{background:var(--mint);padding:28px;border-radius:18px}
+.contact-info p{color:var(--muted);margin:12px 0}
+.contact-form{display:grid;gap:13px}
+input,textarea{width:100%;padding:14px 15px;border:1px solid #dce8df;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+footer{background:#0d3024;color:#d7e8dd;padding:27px 0}
+.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+@media(max-width:800px){nav{gap:13px;font-size:13px}.nav-btn{display:none}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-art{min-height:300px}.course-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.nav{height:auto;padding:15px 0;align-items:flex-start;flex-direction:column}nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero{padding:52px 0}.stats{gap:8px}.stat b{font-size:19px}.course-grid{grid-template-columns:1fr}section{padding:56px 0}.cta{padding:28px;align-items:flex-start;flex-direction:column}.hero-art{min-height:270px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="logo" href="#">EDU<span>PRO</span></a>
+  <nav><a href="#home">Bosh sahifa</a><a href="#about">Biz haqimizda</a><a href="#courses">Kurslar</a><a href="#contact">Aloqa</a></nav>
+  <a class="nav-btn" href="#contact">Bog‘lanish</a>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow">BILIM — KELAJAKKA YO‘L</span>
+   <h1>Kelajagingizni <span>biz bilan</span> quring!</h1>
+   <p>Zamonaviy ta’lim, tajribali ustozlar va amaliy darslar orqali maqsadlaringiz sari ishonch bilan qadam qo‘ying.</p>
+   <div class="hero-actions"><a class="btn" href="#courses">Kurslarni ko‘rish →</a><a class="text-link" href="#about">Biz haqimizda</a></div>
+   <div class="stats"><div class="stat"><b>5+</b><span>Ta’lim yo‘nalishi</span></div><div class="stat"><b>100%</b><span>Amaliy yondashuv</span></div><div class="stat"><b>1 maqsad</b><span>Sizning rivojlanishingiz</span></div></div>
+  </div>
+  <div class="hero-art"><div class="art-top"><b>EDUPRO ACADEMY</b><span>O‘rgan • Rivojlan</span></div><div class="book"><strong>BILIM<br>OLAMIGA<br>XUSH KELIBSIZ</strong><small>Har kuni yangi imkoniyat</small></div><div class="art-pill">✦ Sifatli ta’lim</div></div>
+ </div>
+</section>
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-panel"><div class="symbol">🎓</div><h3>Bilim va rivojlanish maskani</h3><p>Har bir o‘quvchining maqsadi biz uchun muhim.</p></div>
+  <div class="about-copy"><span class="kicker">BIZ HAQIMIZDA</span><h2>O‘rganish uchun to‘g‘ri manzil</h2><p>EDUPRO — bilim, tajriba va yangi imkoniyatlar sari yo‘l ochadigan ta’lim markazi. Darslarimiz tushunarli, qiziqarli va amaliy mashg‘ulotlarga boy.</p><div class="checks"><div>Tajribali ustozlardan ta’lim</div><div>Qulay va zamonaviy dars muhiti</div><div>Maqsadga yo‘naltirilgan mashg‘ulotlar</div></div></div>
+ </div>
+</section>
+<section class="courses" id="courses">
+ <div class="container"><div class="section-head"><span class="kicker">YO‘NALISHLAR</span><h2>O‘zingizga mos kursni tanlang</h2><p>Qiziqishingiz va maqsadingizga mos yo‘nalishni tanlab, bugunoq o‘rganishni boshlang.</p></div>
+  <div class="course-grid">
+   <article class="course"><div class="course-icon">🇬🇧</div><h3>Ingliz tili</h3><p>Grammatika, so‘zlashuv va kundalik muloqot ko‘nikmalari.</p><a href="#contact">Batafsil ma’lumot →</a></article>
+   <article class="course"><div class="course-icon">💻</div><h3>IT va dasturlash</h3><p>Kompyuter savodxonligi va web dasturlash asoslari.</p><a href="#contact">Batafsil ma’lumot →</a></article>
+   <article class="course"><div class="course-icon">📐</div><h3>Matematika</h3><p>Mantiqiy fikrlash va masalalarni yechish ko‘nikmalari.</p><a href="#contact">Batafsil ma’lumot →</a></article>
+   <article class="course"><div class="course-icon">🗣️</div><h3>IELTS</h3><p>Listening, Reading, Writing va Speaking bo‘yicha tayyorgarlik.</p><a href="#contact">Batafsil ma’lumot →</a></article>
+   <article class="course"><div class="course-icon">📚</div><h3>Ona tili</h3><p>Til qoidalari, savodxonlik va imtihonlarga tayyorgarlik.</p><a href="#contact">Batafsil ma’lumot →</a></article>
+   <article class="course"><div class="course-icon">🌍</div><h3>Arab tili</h3><p>Alifbodan boshlab bosqichma-bosqich til o‘rganish.</p><a href="#contact">Batafsil ma’lumot →</a></article>
+  </div>
+ </div>
+</section>
+<section><div class="container"><div class="cta"><div><h2>Yangi bilim sari ilk qadamni qo‘ying!</h2><p>Kurslar haqida batafsil ma’lumot olish uchun biz bilan bog‘laning.</p></div><a class="btn" href="#contact">Bog‘lanish →</a></div></div></section>
+<section id="contact">
+ <div class="container"><div class="section-head"><span class="kicker">ALOQA</span><h2>Biz bilan bog‘laning</h2><p>Savollaringiz bo‘lsa, bizga yozing. Siz bilan bog‘lanishdan mamnun bo‘lamiz.</p></div>
+  <div class="contact-grid"><div class="contact-info"><h3>EDUPRO ta’lim markazi</h3><p>📍 Manzil: Jizzax, O‘zbekiston</p><p>☎ Telefon: +998 90 123 45 67</p><p>✉ Email: info@edupro.uz</p><small style="color:#64766d">Eslatma: aloqa ma’lumotlarini o‘zingiznikiga almashtiring.</small></div>
+   <form class="contact-form" onsubmit="event.preventDefault();alert('Rahmat! Hozircha bu demo forma. Telefon yoki email orqali bog‘laning.');"><input type="text" placeholder="Ismingiz" required><input type="tel" placeholder="Telefon raqamingiz" required><textarea placeholder="Xabaringiz"></textarea><button class="btn" type="submit">Xabar yuborish</button></form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="container footer-row"><b>EDUPRO</b><span>© 2026 EDUPRO. Barcha huquqlar himoyalangan.</span><span>Bilim bilan kelajak sari.</span></div></footer>
+</body>
+</html>
